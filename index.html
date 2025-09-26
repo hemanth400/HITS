@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ECOSPHERE AI - Advanced Environmental Monitoring Platform with AI-powered analysis">
+    <meta name="keywords" content="environmental monitoring, air quality, water quality, soil health, forest fire detection, AI">
+    <title>ECOSPHERE AI - Environmental Monitoring Platform</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdn.builder.io">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    
+    <!-- For better mobile experience -->
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Error fallback styles -->
+    <style>
+      .loading-fallback {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1e3a8a, #166534, #000);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-family: system-ui, -apple-system, sans-serif;
+        z-index: 9999;
+      }
+      .loading-content {
+        text-align: center;
+        max-width: 400px;
+        padding: 2rem;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(16, 185, 129, 0.3);
+        border-top: 3px solid #10b981;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .hide { display: none !important; }
+    </style>
+  </head>
+
+  <body>
+    <!-- Loading fallback -->
+    <div id="loading-fallback" class="loading-fallback">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <h2 style="color: #10b981; margin-bottom: 1rem; font-size: 1.5rem;">🌍 ECOSPHERE AI</h2>
+        <p style="opacity: 0.9;">Loading Environmental Platform...</p>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 1rem;">If this takes too long, please refresh the page</p>
+      </div>
+    </div>
+
+    <!-- Main app container -->
+    <div id="root"></div>
+
+    <!-- Load the main application -->
+    <script type="module" src="/client/main.tsx"></script>
+    
+    <!-- Hide loading screen when app loads -->
+    <script>
+      // Hide loading screen after a short delay or when DOM is ready
+      setTimeout(() => {
+        const loading = document.getElementById('loading-fallback');
+        const root = document.getElementById('root');
+        if (loading && root && root.children.length > 0) {
+          loading.classList.add('hide');
+        }
+      }, 2000);
+      
+      // Also hide when the page is fully loaded
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const loading = document.getElementById('loading-fallback');
+          if (loading) loading.classList.add('hide');
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
